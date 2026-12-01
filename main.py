@@ -29,6 +29,12 @@ def main() -> int:
     if not line.strip():
         print("error: entry is empty or only whitespace", file=sys.stderr)
         return 1
+    if line != line.strip():
+        print(
+            "error: entry must not have leading or trailing whitespace",
+            file=sys.stderr,
+        )
+        return 1
     if "\n" in line or "\r" in line:
         print("error: entry must be a single line", file=sys.stderr)
         return 1
